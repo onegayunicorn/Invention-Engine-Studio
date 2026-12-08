@@ -1,4 +1,5 @@
 import { setupOfflineAssistant } from './offline-assistant.js';
+import { setupCloudAssistant } from './cloud-assistant.js';
 import { setupGithubPublisher } from './github-publisher.js';
 
 let fallbackCatalog = {};
@@ -421,6 +422,16 @@ document.addEventListener('DOMContentLoaded', () => {
     useButton: $('#useOfflineIdeaButton'),
     output: $('#offlineOutput'),
     status: $('#offlineStatus')
+  });
+  setupCloudAssistant({
+    t,
+    input: promptInput,
+    modelSelect: $('#cloudModel'),
+    modelSearch: $('#cloudModelSearch'),
+    refreshButton: $('#refreshCloudModelsButton'),
+    runButton: $('#cloudRunButton'),
+    output: $('#cloudOutput'),
+    status: $('#cloudStatus')
   });
   setupGithubPublisher({
     tokenInput: $('#githubToken'),

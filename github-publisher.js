@@ -2,7 +2,7 @@ const API = 'https://api.github.com';
 const OWNER = 'onegayunicorn';
 const REPO = 'Invention-Engine-Studio';
 const BRANCH = 'main';
-const FILES = ['index.html', 'styles.css', 'main.js', 'navigation.js', 'offline-assistant.js', 'github-publisher.js', 'service-worker.js', 'manifest.json', 'icon.svg', 'README.md', 'locales/en.json'];
+const FILES = ['index.html', 'styles.css', 'main.js', 'navigation.js', 'offline-assistant.js', 'cloud-assistant.js', 'github-publisher.js', 'service-worker.js', 'manifest.json', 'icon.svg', 'README.md', 'locales/en.json'];
 
 function encodeBase64(text) {
   const bytes = new TextEncoder().encode(text);

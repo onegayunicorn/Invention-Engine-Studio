@@ -77,6 +77,19 @@
           <p id="offlineOutput" class="offline-output" hidden=""></p>
           <button id="useOfflineIdeaButton" class="text-button" type="button" hidden="" data-i18n="offline.addToPrompt">ADD IDEA TO PROMPT</button>
         </section>
+        <section class="offline-card cloud-card" aria-labelledby="cloudTitle">
+          <div class="offline-heading"><div><p class="eyebrow" data-i18n="cloud.eyebrow">CLOUD AI MODEL STUDIO</p><h2 id="cloudTitle" data-i18n="cloud.title">Choose a cloud model</h2></div><span class="offline-badge" data-i18n="cloud.badge">ONLINE</span></div>
+          <p class="offline-copy" data-i18n="cloud.description">Browse the text models available to your account and use one to brainstorm from your invention prompt. Model access and credits depend on your account.</p>
+          <div class="offline-controls cloud-controls">
+            <label for="cloudModel" data-i18n="cloud.modelLabel">CLOUD MODEL</label>
+            <input id="cloudModelSearch" type="search" autocomplete="off" placeholder="Search models…" aria-label="Search available cloud models" data-i18n-placeholder="cloud.searchPlaceholder" data-i18n-aria-label="cloud.searchLabel">
+            <select id="cloudModel" aria-label="Choose a cloud AI model" data-i18n-aria-label="cloud.modelAria"><option value="" data-i18n="cloud.loading">Loading available models…</option></select>
+            <button class="secondary-button" id="refreshCloudModelsButton" type="button" data-i18n="cloud.refresh">REFRESH MODELS</button>
+            <button class="secondary-button" id="cloudRunButton" type="button" disabled="" data-i18n="cloud.run">BRAINSTORM ONLINE</button>
+          </div>
+          <p id="cloudStatus" class="offline-status" role="status" aria-live="polite" data-i18n="cloud.loadingStatus">Checking models available to your account…</p>
+          <p id="cloudOutput" class="offline-output" hidden=""></p>
+        </section>
         <div class="below-note"><span data-i18n="studio.footer">A starting point for your imagination — not a technical specification.</span><span class="credit-note" data-i18n="studio.credits">AI image generation uses platform credits.</span></div>
       </section>
 

@@ -12,7 +12,8 @@ A mobile-friendly invention visualization studio by **One Gay Unicorn**. Turn a 
 - Animated particle visualizer with Orbit, Field, Blueprint, and Focus modes; drag to rotate and scroll or pinch to zoom.
 - Stable invention IDs and prompt analysis for detected domains and word count.
 - Gallery for saved concept renders, plus download, share, and fullscreen actions.
-- Optional browser-local idea assistant with downloadable SmolLM2 model choices.
+- Browser-local idea assistant with downloadable SmolLM2 model choices.
+- Cloud brainstorming with a searchable live picker for text models available to the current account; access and credit cost vary by model and account.
 - Installable Progressive Web App (PWA), app emblem, and cached app shell.
 - Optional GitHub token verification and publishing controls.
 
@@ -22,7 +23,8 @@ A mobile-friendly invention visualization studio by **One Gay Unicorn**. Turn a 
 2. Choose a visual style and select **Generate Image**. Image generation may require network access, sign-in, and platform credits.
 3. Explore the result in the visualizer. Use the mode controls to change the scene; drag to rotate and use a mouse wheel or touch pinch to zoom.
 4. Save renders in the Gallery. Use the stage controls to download, share, or view the image fullscreen.
-5. To brainstorm without sending a prompt to an online AI service, select a local model in **Brainstorm offline**, download it while connected, then run the assistant. Model files remain subject to browser storage limits and may need to be downloaded again.
+5. For a private, on-device brainstorm, choose a model in **Brainstorm offline**, download it while connected, then run the assistant. Model files use browser storage and may need to be downloaded again.
+6. For cloud brainstorming, choose **REFRESH MODELS**, select any text model available to your account, and run **BRAINSTORM ONLINE**. This sends the idea to the selected model; sign-in or credits may be required.
 
 ## Install the PWA
 
@@ -65,6 +67,7 @@ The app uses the token only in the current open session and does not save it to 
 - `main.js` — image generation, visualizer, gallery, and app interactions.
 - `navigation.js` — independent bottom-tab and studio navigation.
 - `offline-assistant.js` — local model download and brainstorming workflow.
+- `cloud-assistant.js` — runtime discovery and selected-model cloud brainstorming.
 - `github-publisher.js` — GitHub commit and Pages setup actions.
 - `service-worker.js`, `manifest.json`, and `icon.svg` — PWA installation and app-shell caching.
 - `locales/en.json` — English interface strings.
