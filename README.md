@@ -58,6 +58,7 @@ The app uses the token only in the current open session and does not save it to 
 - **Install option is missing:** use HTTPS and a supported browser, then check the browser menu for Install or Add to Home Screen.
 - **Offline model will not download:** the first download needs internet access and enough free browser storage. Try the smaller model or clear unused site data, then retry.
 - **Image generation fails:** check network access, sign-in, and available platform credits, then try a shorter or different prompt.
+- **Cloud AI or image render is unavailable on GitHub Pages:** the Miniapps AI runtime (`window.miniappsAI`) is only injected when the app runs inside Miniapps. A standalone GitHub Pages copy has no runtime, so the cloud picker shows a runtime notice and image generation is disabled. The browser-local assistant, gallery (saved in browser storage on that site), visualizer, and PWA still work. Use the Miniapps-hosted app for cloud models and image renders.
 - **GitHub publishing fails:** confirm the token is valid, has access to this repository, and includes the required Contents or Pages permissions for the selected action.
 
 ## Project files

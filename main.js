@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryGrid = $('#galleryGrid');
   const galleryEmpty = $('#galleryEmpty');
   const navCount = $('#galleryCount');
+  const fpsValue = $('#fpsValue');
   const state = { mode: 'orbit', theme: 0, zoom: 1, rotation: 0, drag: null, imageAsset: null, history: [], githubUser: null, githubToken: null, busy: false };
   const analysisPanel = $('#analysisPanel');
   const analysisId = $('#analysisId');
@@ -43,6 +44,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let width = 0;
   let height = 0;
   let dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let fpsClock = 0;
+  let frameCount = 0;
   const particles = Array.from({ length: 115 }, () => ({ a: Math.random() * Math.PI * 2, b: Math.random() * Math.PI * 2, r: .2 + Math.random() * .78, s: .001 + Math.random() * .003, size: .6 + Math.random() * 2, hue: Math.random() }));
 
   function setNotice(message, isError = false) {
@@ -117,6 +120,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     ctx.globalAlpha = 1;
     $('#angleValue').textContent = `${((state.rotation * 180 / Math.PI % 360 + 360) % 360).toFixed(0)}°`;
+    const stamp = typeof now === 'number' ? now : performance.now();
+    if (!fpsClock) fpsClock = stamp;
+    frameCount += 1;
+    if (stamp - fpsClock >= 500) {
+      const measured = Math.round((frameCount * 1000) / (stamp - fpsClock));
+      fpsValue.textContent = String(Math.min(240, Math.max(1, measured)));
+      fpsClock = stamp;
+      frameCount = 0;
+    }
     requestAnimationFrame(drawFrame);
   }
   function toggleImage(asset, promptText, style) {
@@ -214,9 +226,26 @@ document.addEventListener('DOMContentLoaded', () => {
     state.history.forEach(item => galleryGrid.append(addGalleryCard(item)));
     updateGalleryCount();
   }
+  async function readStoredGallery() {
+    const store = window.miniappsAI?.storage;
+    if (store && typeof store.getItem === 'function') return store.getItem(storageKey);
+    try {
+      return window.localStorage.getItem(storageKey);
+    } catch (error) {
+      return null;
+    }
+  }
+  async function writeStoredGallery(value) {
+    const store = window.miniappsAI?.storage;
+    if (store && typeof store.setItem === 'function') {
+      await store.setItem(storageKey, value);
+      return;
+    }
+    window.localStorage.setItem(storageKey, value);
+  }
   async function persistHistory() {
     try {
-      await window.miniappsAI.storage.setItem(storageKey, JSON.stringify(state.history));
+      await writeStoredGallery(JSON.stringify(state.history));
       return true;
     } catch (error) {
       setNotice(t('gallery.saveError'), true);
@@ -225,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   async function loadHistory() {
     try {
-      const raw = await window.miniappsAI.storage.getItem(storageKey);
+      const raw = await readStoredGallery();
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) state.history = parsed.filter(item => item && item.id && item.asset?.publicUrl && item.prompt);
@@ -244,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (!window.miniappsAI?.callStructured) {
-      setNotice(t('error.aiUnavailable'), true);
+      setNotice(t(window.miniappsAI ? 'error.aiUnavailable' : 'error.aiUnavailableStandalone'), true);
       return;
     }
     state.busy = true;
@@ -313,7 +342,12 @@ document.addEventListener('DOMContentLoaded', () => {
       view.classList.toggle('active', active);
       view.hidden = !active;
     });
-    $$('.nav-item').forEach(button => button.classList.toggle('selected', button.dataset.view === name));
+    $$('.nav-item').forEach(button => {
+      const active = button.dataset.view === name;
+      button.classList.toggle('selected', active);
+      if (active) button.setAttribute('aria-current', 'page');
+      else button.removeAttribute('aria-current');
+    });
   }
 
   async function verifyGithub(event) {
