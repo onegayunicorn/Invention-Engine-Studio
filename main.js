@@ -386,8 +386,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('#promptForm').addEventListener('submit', generate);
   promptInput.addEventListener('input', () => { $('#charCount').textContent = String(promptInput.value.length); });
-  $$('.nav-item').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
-  $$('[data-go-studio], [data-view-link]').forEach(button => button.addEventListener('click', event => { event.preventDefault(); showView('studio'); }));
   $$('.mode-chip').forEach(button => button.addEventListener('click', () => {
     $$('.mode-chip').forEach(chip => chip.classList.toggle('selected', chip === button));
     state.mode = button.dataset.mode;

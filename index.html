@@ -19,7 +19,7 @@
       </a>
       <div class="top-actions">
         <span class="live-pill"><i></i><span data-i18n="studio.live">STUDIO LIVE</span></span>
-        <button class="secondary-button install-button" id="installButton" type="button" hidden="" data-i18n="pwa.install">pwa.install</button>
+        <button class="secondary-button install-button" id="installButton" type="button" hidden="" data-i18n="pwa.install">INSTALL APP</button>
         <button class="icon-button" id="themeButton" type="button" aria-label="Change color theme" data-i18n-aria-label="theme.aria">◐</button>
       </div>
     </header>
@@ -62,20 +62,20 @@
           <p class="notice" id="notice" role="status" aria-live="polite" hidden=""></p>
         </section>
         <section class="offline-card" aria-labelledby="offlineTitle">
-          <div class="offline-heading"><div><p class="eyebrow" data-i18n="offline.eyebrow">offline.eyebrow</p><h2 id="offlineTitle" data-i18n="offline.title">offline.title</h2></div><span class="offline-badge" data-i18n="offline.badge">offline.badge</span></div>
-          <p class="offline-copy" data-i18n="offline.description">offline.description</p>
+          <div class="offline-heading"><div><p class="eyebrow" data-i18n="offline.eyebrow">BROWSER-LOCAL IDEA ASSISTANT</p><h2 id="offlineTitle" data-i18n="offline.title">Brainstorm offline</h2></div><span class="offline-badge" data-i18n="offline.badge">ON DEVICE</span></div>
+          <p class="offline-copy" data-i18n="offline.description">Download a small language model once, then explore invention ideas in your browser. The first download needs internet; model files stay in browser cache when available.</p>
           <div class="offline-controls">
-            <label for="offlineModel" data-i18n="offline.modelLabel">offline.modelLabel</label>
-            <select id="offlineModel" aria-label="Choose an offline model">
-              <option value="onnx-community/SmolLM2-135M-Instruct" data-i18n="offline.smallModel">offline.smallModel</option>
-              <option value="onnx-community/SmolLM2-360M-Instruct" data-i18n="offline.largeModel">offline.largeModel</option>
+            <label for="offlineModel" data-i18n="offline.modelLabel">LOCAL MODEL</label>
+            <select id="offlineModel" aria-label="Choose a downloadable offline language model" data-i18n-aria-label="offline.modelAria">
+              <option value="onnx-community/SmolLM2-135M-Instruct" data-i18n="offline.smallModel">SmolLM2 · 135M (small download)</option>
+              <option value="onnx-community/SmolLM2-360M-Instruct" data-i18n="offline.largeModel">SmolLM2 · 360M (richer ideas)</option>
             </select>
-            <button class="secondary-button" id="downloadModelButton" type="button" data-i18n="offline.download">offline.download</button>
-            <button class="secondary-button" id="offlineRunButton" type="button" data-i18n="offline.run">offline.run</button>
+            <button class="secondary-button" id="downloadModelButton" type="button" data-i18n="offline.download">DOWNLOAD MODEL</button>
+            <button class="secondary-button" id="offlineRunButton" type="button" data-i18n="offline.run">BRAINSTORM</button>
           </div>
-          <p id="offlineStatus" class="offline-status" role="status" aria-live="polite" data-i18n="offline.firstDownload">offline.firstDownload</p>
+          <p id="offlineStatus" class="offline-status" role="status" aria-live="polite" data-i18n="offline.firstDownload">Choose a model. The first download needs internet access.</p>
           <p id="offlineOutput" class="offline-output" hidden=""></p>
-          <button id="useOfflineIdeaButton" class="text-button" type="button" hidden="" data-i18n="offline.addToPrompt">offline.addToPrompt</button>
+          <button id="useOfflineIdeaButton" class="text-button" type="button" hidden="" data-i18n="offline.addToPrompt">ADD IDEA TO PROMPT</button>
         </section>
         <div class="below-note"><span data-i18n="studio.footer">A starting point for your imagination — not a technical specification.</span><span class="credit-note" data-i18n="studio.credits">AI image generation uses platform credits.</span></div>
       </section>
@@ -88,7 +88,7 @@
 
       <section class="view" id="connectView" aria-labelledby="connectTitle" hidden="">
         <div class="intro-row"><div><p class="eyebrow" data-i18n="connect.eyebrow">OPTIONAL ACCOUNT LINK</p><h1 id="connectTitle"><span data-i18n="connect.title">GitHub connect</span><span class="accent">.</span></h1></div><p class="intro-note" data-i18n="connect.subtitle">Check a personal access token and show the linked GitHub account.</p></div>
-        <div class="connect-card"><div class="connect-icon" aria-hidden="true">GH</div><div class="connect-copy"><h2 data-i18n="connect.cardTitle">Connect with a token</h2><p data-i18n="connect.body">Paste a GitHub personal access token. We check it directly with GitHub and keep it only in this open session.</p><a class="profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" data-i18n="connect.profile">connect.profile</a></div><form id="githubForm" class="github-form"><label for="githubToken" data-i18n="connect.tokenLabel">PERSONAL ACCESS TOKEN</label><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…" data-i18n-placeholder="connect.tokenPlaceholder"><button class="secondary-button" type="submit" id="githubSubmit" data-i18n="connect.verify">VERIFY TOKEN</button></div></form><p class="security-note" data-i18n="connect.security">Never paste a token with permissions you don’t need. The token is not saved by this app.</p><div id="githubResult" class="github-result" role="status" aria-live="polite" hidden=""></div><div class="publish-panel"><p class="publish-title" data-i18n="publish.title">publish.title</p><p class="security-note" data-i18n="publish.description">publish.description</p><div class="publish-actions"><button class="secondary-button" id="pushAppButton" type="button" data-i18n="publish.push">publish.push</button><button class="secondary-button" id="enablePagesButton" type="button" data-i18n="publish.enablePages">publish.enablePages</button></div><p id="publishStatus" class="github-result" role="status" aria-live="polite" data-i18n="publish.ready">publish.ready</p></div><button id="disconnectButton" class="text-button" type="button" hidden="" data-i18n="connect.disconnect">CLEAR SESSION CONNECTION</button></div>
+        <div class="connect-card"><div class="connect-icon" aria-hidden="true">GH</div><div class="connect-copy"><h2 data-i18n="connect.cardTitle">Connect with a token</h2><p data-i18n="connect.body">Paste a GitHub personal access token. We check it directly with GitHub and keep it only in this open session.</p><a class="profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" data-i18n="connect.profile">ONE GAY UNICORN ON GITHUB ↗</a></div><form id="githubForm" class="github-form"><label for="githubToken" data-i18n="connect.tokenLabel">PERSONAL ACCESS TOKEN</label><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…" data-i18n-placeholder="connect.tokenPlaceholder"><button class="secondary-button" type="submit" id="githubSubmit" data-i18n="connect.verify">VERIFY TOKEN</button></div></form><p class="security-note" data-i18n="connect.security">Never paste a token with permissions you don’t need. The token is not saved by this app.</p><div id="githubResult" class="github-result" role="status" aria-live="polite" hidden=""></div><div class="publish-panel"><p class="publish-title" data-i18n="publish.title">PUBLISH THIS APP</p><p class="security-note" data-i18n="publish.description">Push the app files to the One Gay Unicorn repository in one commit, then enable GitHub Pages. Use a fine-grained token with repository Contents and Pages access.</p><div class="publish-actions"><button class="secondary-button" id="pushAppButton" type="button" data-i18n="publish.push">PUSH FILES + COMMIT</button><button class="secondary-button" id="enablePagesButton" type="button" data-i18n="publish.enablePages">ENABLE PAGES</button></div><p id="publishStatus" class="github-result" role="status" aria-live="polite" data-i18n="publish.ready">Target: github.com/onegayunicorn/Invention-Engine-Studio · branch main</p></div><button id="disconnectButton" class="text-button" type="button" hidden="" data-i18n="connect.disconnect">CLEAR SESSION CONNECTION</button></div>
       </section>
     </main>
 
@@ -552,6 +552,7 @@
     setTimeout(signalReady, 100);
   }
 })();
-</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script type="module" src="main.js"></script>
+</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script defer="" src="navigation.js"></script>
+  <script type="module" src="main.js"></script>
 
 </body></html>
