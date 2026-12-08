@@ -106,6 +106,9 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.02; letter-spa
 .offline-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .offline-controls label { color: var(--muted); font-family: var(--font-mono); font-size: 9px; letter-spacing: .1em; }
 .offline-controls select { min-height: 42px; flex: 1 1 210px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
+.cloud-controls input[type="search"] { min-width: 170px; min-height: 42px; flex: 1 1 210px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 12px; }
+.cloud-controls input[type="search"]::placeholder { color: var(--muted); }
+.cloud-controls input[type="search"]:focus-visible, .cloud-controls select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 .offline-controls .secondary-button { min-height: 42px; }
 .offline-output { margin: 12px 0 5px; padding: 12px; border-left: 2px solid var(--primary); border-radius: 0 10px 10px 0; background: var(--surface-raised); color: var(--text); font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
 .offline-status { margin: 10px 0 0; }

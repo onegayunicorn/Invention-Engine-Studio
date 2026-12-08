@@ -52,11 +52,12 @@ export function setupCloudAssistant({ t, input, modelSelect, modelSearch, refres
       output.hidden = true;
       setStatus(renderModelOptions() ? 'cloud.readyStatus' : 'cloud.noMatchesStatus');
     } catch (error) {
-      console.error('Cloud model discovery failed', error);
+      const runtimeMissing = error?.message === 'MODEL_LIST_UNAVAILABLE';
+      if (!runtimeMissing) console.error('Cloud model discovery failed', error);
       models = [];
       modelSelect.replaceChildren(new Option(t('cloud.errorOption'), ''));
       modelSelect.disabled = true;
-      setStatus('cloud.loadError');
+      setStatus(runtimeMissing ? 'cloud.runtimeRequired' : 'cloud.loadError');
     } finally {
       busy = false;
       refreshButton.disabled = false;
