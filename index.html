@@ -1,4 +1,6 @@
-<!DOCTYPE html><html lang="en" dir="ltr"><head><link rel="preload" href="_miniapp/i18n/manifest.json" as="fetch" type="application/json" crossorigin="anonymous">
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#07110f">
@@ -6,20 +8,20 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <title data-i18n="app.title">Invention Engine Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#studio" aria-label="One Gay Unicorn — studio" data-i18n-aria-label="brand.link" data-view-link="studio">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 35c1-8 5-13 12-15l-2-12 9 8c7-1 12 3 13 10l-7 1-3 8H18l-8 3z"></path><path d="m24 17 5-9 2 10M17 26l-5 5m15-5 7 5"></path></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 35c1-8 5-13 12-15l-2-12 9 8c7-1 12 3 13 10l-7 1-3 8H18l-8 3z"/><path d="m24 17 5-9 2 10M17 26l-5 5m15-5 7 5"/></svg></span>
         <span class="brand-copy"><strong>ONE GAY UNICORN</strong><small data-i18n="brand.tagline">MAKE THE UNTHINKABLE VISIBLE</small></span>
       </a>
       <div class="top-actions">
         <span class="live-pill"><i></i><span data-i18n="studio.live">STUDIO LIVE</span></span>
-        <button class="secondary-button install-button" id="installButton" type="button" hidden="" data-i18n="pwa.install">INSTALL APP</button>
+        <button class="secondary-button install-button" id="installButton" type="button" hidden data-i18n="pwa.install">INSTALL APP</button>
         <button class="icon-button" id="themeButton" type="button" aria-label="Change color theme" data-i18n-aria-label="theme.aria">◐</button>
       </div>
     </header>
@@ -35,8 +37,8 @@
           <div class="visual-stage" id="visualStage">
             <canvas id="particleCanvas" aria-hidden="true"></canvas>
             <div class="stage-empty" id="stageEmpty"><div class="orbit-mark"><span></span><span></span><span></span></div><p data-i18n="stage.emptyTitle">Your next idea, pictured.</p><small data-i18n="stage.emptyBody">A concept render will appear here</small></div>
-            <img id="featuredImage" alt="Generated invention concept" data-i18n-alt="stage.imageAlt" hidden="">
-            <div class="image-caption" id="imageCaption" hidden=""></div>
+            <img id="featuredImage" alt="Generated invention concept" data-i18n-alt="stage.imageAlt" hidden>
+            <div class="image-caption" id="imageCaption" hidden></div>
             <div class="stage-controls"><button class="stage-button" id="fullscreenButton" type="button" aria-label="Toggle fullscreen" data-i18n-aria-label="stage.fullscreen">⛶</button><button class="stage-button" id="downloadButton" type="button" aria-label="Download image" data-i18n-aria-label="stage.download">↓</button><button class="stage-button" id="shareButton" type="button" aria-label="Share image" data-i18n-aria-label="stage.share">↗</button></div>
             <div class="stage-footer"><span id="renderStatus" data-i18n="stage.idle">AWAITING PROMPT</span><span><b id="fpsValue">60</b> FPS · <b id="angleValue">0°</b></span></div>
           </div>
@@ -49,24 +51,24 @@
             </div>
             <label class="style-select-wrap"><span id="styleLabel" data-i18n="style.label">LOOK</span><select id="renderStyle" aria-labelledby="styleLabel"><option value="photoreal" data-i18n="style.photo">Photoreal</option><option value="concept" data-i18n="style.concept">Concept art</option><option value="blueprint" data-i18n="style.blueprint">Blueprint</option><option value="patent" data-i18n="style.patent">Patent drawing</option><option value="cyberpunk" data-i18n="style.cyberpunk">Cyberpunk</option><option value="medical" data-i18n="style.medical">Medical device</option><option value="quantum" data-i18n="style.quantum">Quantum visual</option></select></label>
           </div>
-          <aside class="analysis-strip" id="analysisPanel" aria-label="Prompt analysis" data-i18n-aria-label="analysis.aria" aria-live="polite" hidden="">
+          <aside class="analysis-strip" id="analysisPanel" aria-label="Prompt analysis" data-i18n-aria-label="analysis.aria" aria-live="polite" hidden>
             <div class="analysis-stat"><span data-i18n="analysis.idLabel">INVENTION ID</span><strong id="analysisId"></strong></div>
             <div class="analysis-stat"><span data-i18n="analysis.wordsLabel">PROMPT WORDS</span><strong id="analysisWords"></strong></div>
             <div class="analysis-domains"><span data-i18n="analysis.domainsLabel">DETECTED DOMAINS</span><div id="analysisDomains"></div></div>
           </aside>
           <form id="promptForm" class="prompt-form">
             <label class="sr-only" for="promptInput" data-i18n="prompt.label">Describe your invention</label>
-            <textarea id="promptInput" rows="2" maxlength="500" placeholder="A wearable translator that turns sign language into soft light…" data-i18n-placeholder="prompt.placeholder"></textarea>
+            <textarea id="promptInput" rows="2" maxlength="500" placeholder="A wearable translator that turns sign language into soft light..." data-i18n-placeholder="prompt.placeholder"></textarea>
             <div class="prompt-bottom"><span class="prompt-hint" data-i18n="prompt.hint">Specific details help shape the concept.</span><span class="prompt-count"><span id="charCount">0</span>/500</span><button class="generate-button" id="generateButton" type="submit"><span data-i18n="prompt.generate">GENERATE IMAGE</span><b aria-hidden="true">↗</b></button></div>
           </form>
-          <p class="notice" id="notice" role="status" aria-live="polite" hidden=""></p>
+          <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
         </section>
         <section class="offline-card" aria-labelledby="offlineTitle">
           <div class="offline-heading"><div><p class="eyebrow" data-i18n="offline.eyebrow">BROWSER-LOCAL IDEA ASSISTANT</p><h2 id="offlineTitle" data-i18n="offline.title">Brainstorm offline</h2></div><span class="offline-badge" data-i18n="offline.badge">ON DEVICE</span></div>
           <p class="offline-copy" data-i18n="offline.description">Download a small language model once, then explore invention ideas in your browser. The first download needs internet; model files stay in browser cache when available.</p>
           <div class="offline-controls">
             <label for="offlineModel" data-i18n="offline.modelLabel">LOCAL MODEL</label>
-            <select id="offlineModel" aria-label="Choose a downloadable offline language model" data-i18n-aria-label="offline.modelAria">
+            <select id="offlineModel" aria-label="Choose an offline model" data-i18n-aria-label="offline.modelAria">
               <option value="onnx-community/SmolLM2-135M-Instruct" data-i18n="offline.smallModel">SmolLM2 · 135M (small download)</option>
               <option value="onnx-community/SmolLM2-360M-Instruct" data-i18n="offline.largeModel">SmolLM2 · 360M (richer ideas)</option>
             </select>
@@ -74,8 +76,8 @@
             <button class="secondary-button" id="offlineRunButton" type="button" data-i18n="offline.run">BRAINSTORM</button>
           </div>
           <p id="offlineStatus" class="offline-status" role="status" aria-live="polite" data-i18n="offline.firstDownload">Choose a model. The first download needs internet access.</p>
-          <p id="offlineOutput" class="offline-output" hidden=""></p>
-          <button id="useOfflineIdeaButton" class="text-button" type="button" hidden="" data-i18n="offline.addToPrompt">ADD IDEA TO PROMPT</button>
+          <p id="offlineOutput" class="offline-output" hidden></p>
+          <button id="useOfflineIdeaButton" class="text-button" type="button" hidden data-i18n="offline.addToPrompt">ADD IDEA TO PROMPT</button>
         </section>
         <section class="offline-card cloud-card" aria-labelledby="cloudTitle">
           <div class="offline-heading"><div><p class="eyebrow" data-i18n="cloud.eyebrow">CLOUD AI MODEL STUDIO</p><h2 id="cloudTitle" data-i18n="cloud.title">Choose a cloud model</h2></div><span class="offline-badge" data-i18n="cloud.badge">ONLINE</span></div>
@@ -85,487 +87,29 @@
             <input id="cloudModelSearch" type="search" autocomplete="off" placeholder="Search models…" aria-label="Search available cloud models" data-i18n-placeholder="cloud.searchPlaceholder" data-i18n-aria-label="cloud.searchLabel">
             <select id="cloudModel" aria-label="Choose a cloud AI model" data-i18n-aria-label="cloud.modelAria"><option value="" data-i18n="cloud.loading">Loading available models…</option></select>
             <button class="secondary-button" id="refreshCloudModelsButton" type="button" data-i18n="cloud.refresh">REFRESH MODELS</button>
-            <button class="secondary-button" id="cloudRunButton" type="button" disabled="" data-i18n="cloud.run">BRAINSTORM ONLINE</button>
+            <button class="secondary-button" id="cloudRunButton" type="button" disabled data-i18n="cloud.run">BRAINSTORM ONLINE</button>
           </div>
           <p id="cloudStatus" class="offline-status" role="status" aria-live="polite" data-i18n="cloud.loadingStatus">Checking models available to your account…</p>
-          <p id="cloudOutput" class="offline-output" hidden=""></p>
+          <p id="cloudOutput" class="offline-output" hidden></p>
         </section>
         <div class="below-note"><span data-i18n="studio.footer">A starting point for your imagination — not a technical specification.</span><span class="credit-note" data-i18n="studio.credits">AI image generation uses platform credits.</span></div>
       </section>
 
-      <section class="view" id="galleryView" aria-labelledby="galleryTitle" hidden="">
+      <section class="view" id="galleryView" aria-labelledby="galleryTitle" hidden>
         <div class="intro-row"><div><p class="eyebrow" data-i18n="gallery.eyebrow">YOUR IDEA ARCHIVE</p><h1 id="galleryTitle"><span data-i18n="gallery.title">Saved renders</span><span class="accent">.</span></h1></div><p class="intro-note" data-i18n="gallery.subtitle">Your generated concepts, ready to revisit.</p></div>
         <div class="gallery-grid" id="galleryGrid"></div>
-        <div class="empty-card" id="galleryEmpty" hidden=""><div class="empty-symbol">◎</div><h2 data-i18n="gallery.emptyTitle">Nothing in the archive yet</h2><p data-i18n="gallery.emptyBody">Generate an image and it will be saved here for next time.</p><button class="secondary-button" type="button" data-go-studio="" data-i18n="gallery.start">BACK TO STUDIO</button></div>
+        <div class="empty-card" id="galleryEmpty" hidden><div class="empty-symbol">◎</div><h2 data-i18n="gallery.emptyTitle">Nothing in the archive yet</h2><p data-i18n="gallery.emptyBody">Generate an image and it will be saved here for next time.</p><button class="secondary-button" type="button" data-go-studio data-i18n="gallery.start">BACK TO STUDIO</button></div>
       </section>
 
-      <section class="view" id="connectView" aria-labelledby="connectTitle" hidden="">
+      <section class="view" id="connectView" aria-labelledby="connectTitle" hidden>
         <div class="intro-row"><div><p class="eyebrow" data-i18n="connect.eyebrow">OPTIONAL ACCOUNT LINK</p><h1 id="connectTitle"><span data-i18n="connect.title">GitHub connect</span><span class="accent">.</span></h1></div><p class="intro-note" data-i18n="connect.subtitle">Check a personal access token and show the linked GitHub account.</p></div>
-        <div class="connect-card"><div class="connect-icon" aria-hidden="true">GH</div><div class="connect-copy"><h2 data-i18n="connect.cardTitle">Connect with a token</h2><p data-i18n="connect.body">Paste a GitHub personal access token. We check it directly with GitHub and keep it only in this open session.</p><a class="profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" data-i18n="connect.profile">ONE GAY UNICORN ON GITHUB ↗</a></div><form id="githubForm" class="github-form"><label for="githubToken" data-i18n="connect.tokenLabel">PERSONAL ACCESS TOKEN</label><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…" data-i18n-placeholder="connect.tokenPlaceholder"><button class="secondary-button" type="submit" id="githubSubmit" data-i18n="connect.verify">VERIFY TOKEN</button></div></form><p class="security-note" data-i18n="connect.security">Never paste a token with permissions you don’t need. The token is not saved by this app.</p><div id="githubResult" class="github-result" role="status" aria-live="polite" hidden=""></div><div class="publish-panel"><p class="publish-title" data-i18n="publish.title">PUBLISH THIS APP</p><p class="security-note" data-i18n="publish.description">Push the app files to the One Gay Unicorn repository in one commit, then enable GitHub Pages. Use a fine-grained token with repository Contents and Pages access.</p><div class="publish-actions"><button class="secondary-button" id="pushAppButton" type="button" data-i18n="publish.push">PUSH FILES + COMMIT</button><button class="secondary-button" id="enablePagesButton" type="button" data-i18n="publish.enablePages">ENABLE PAGES</button></div><p id="publishStatus" class="github-result" role="status" aria-live="polite" data-i18n="publish.ready">Target: github.com/onegayunicorn/Invention-Engine-Studio · branch main</p></div><button id="disconnectButton" class="text-button" type="button" hidden="" data-i18n="connect.disconnect">CLEAR SESSION CONNECTION</button></div>
+        <div class="connect-card"><div class="connect-icon" aria-hidden="true">GH</div><div class="connect-copy"><h2 data-i18n="connect.cardTitle">Connect with a token</h2><p data-i18n="connect.body">Paste a GitHub personal access token. We check it directly with GitHub and keep it only in this open session.</p><a class="profile-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" data-i18n="connect.profile">ONE GAY UNICORN ON GITHUB ↗</a></div><form id="githubForm" class="github-form"><label for="githubToken" data-i18n="connect.tokenLabel">PERSONAL ACCESS TOKEN</label><div class="token-row"><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_…" data-i18n-placeholder="connect.tokenPlaceholder"><button class="secondary-button" type="submit" id="githubSubmit" data-i18n="connect.verify">VERIFY TOKEN</button></div></form><p class="security-note" data-i18n="connect.security">Never paste a token with permissions you don’t need. The token is not saved by this app.</p><div id="githubResult" class="github-result" role="status" aria-live="polite" hidden></div><div class="publish-panel"><p class="publish-title" data-i18n="publish.title">PUBLISH THIS APP</p><p class="security-note" data-i18n="publish.description">Push the app files to the One Gay Unicorn repository in one commit, then enable GitHub Pages. Use a fine-grained token with repository Contents and Pages access.</p><div class="publish-actions"><button class="secondary-button" id="pushAppButton" type="button" data-i18n="publish.push">PUSH FILES + COMMIT</button><button class="secondary-button" id="enablePagesButton" type="button" data-i18n="publish.enablePages">ENABLE PAGES</button></div><p id="publishStatus" class="github-result" role="status" aria-live="polite" data-i18n="publish.ready"></p></div><button id="disconnectButton" class="text-button" type="button" hidden data-i18n="connect.disconnect">CLEAR SESSION CONNECTION</button></div>
       </section>
     </main>
 
-    <nav class="bottom-nav" aria-label="Main navigation" data-i18n-aria-label="nav.aria"><button class="nav-item selected" type="button" data-view="studio"><span class="nav-icon">✳</span><span data-i18n="nav.studio">STUDIO</span></button><button class="nav-item" type="button" data-view="gallery"><span class="nav-icon">▧</span><span data-i18n="nav.gallery">GALLERY</span><span class="nav-count" id="galleryCount" hidden="">0</span></button><button class="nav-item" type="button" data-view="connect"><span class="nav-icon">⌘</span><span data-i18n="nav.connect">CONNECT</span></button></nav>
+    <nav class="bottom-nav" aria-label="Main navigation" data-i18n-aria-label="nav.aria"><button class="nav-item selected" type="button" data-view="studio"><span class="nav-icon">✳</span><span data-i18n="nav.studio">STUDIO</span></button><button class="nav-item" type="button" data-view="gallery"><span class="nav-icon">▧</span><span data-i18n="nav.gallery">GALLERY</span><span class="nav-count" id="galleryCount" hidden>0</span></button><button class="nav-item" type="button" data-view="connect"><span class="nav-icon">⌘</span><span data-i18n="nav.connect">CONNECT</span></button></nav>
   </div>
-  
-<script>
-(function() {
-  'use strict';
-
-  // Prevent double-initialization
-  if (window.__miniappPreviewInstrumented) return;
-  window.__miniappPreviewInstrumented = true;
-
-  var MAX_MESSAGE_LENGTH = 2000;
-  var MAX_MESSAGES_PER_ENTRY = 10;
-  var MAX_BUFFER_ENTRIES = 500;
-
-  function generateSessionId() {
-    try {
-      if (window.crypto && window.crypto.getRandomValues) {
-        var bytes = new Uint8Array(16);
-        window.crypto.getRandomValues(bytes);
-        var hex = '';
-        for (var i = 0; i < bytes.length; i++) {
-          var h = bytes[i].toString(16);
-          if (h.length === 1) h = '0' + h;
-          hex += h;
-        }
-        return hex;
-      }
-    } catch (e) {}
-    return String(Date.now()) + '-' + Math.random().toString(16).slice(2);
-  }
-
-  var sessionId = generateSessionId();
-  var seq = 0;
-  var buffer = [];
-  // Set when signalReady() fires; null until then. Ships in the backlog
-  // snapshot so the builder can tell a booted app from a dead shell.
-  var readyAt = null;
-
-  // Boot snapshot computed at backlog-request time: visible text volume and
-  // interactive element count are the hardened boot criteria (an app with a
-  // silent console but ~0 text and 0 interactive elements is a broken shell).
-  function computeSnapshot() {
-    try {
-      return {
-        bodyTextChars: (document.body ? document.body.innerText.trim().length : 0),
-        interactiveCount: document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]').length,
-        readyAt: readyAt
-      };
-    } catch (e) {
-      return { bodyTextChars: 0, interactiveCount: 0, readyAt: readyAt };
-    }
-  }
-
-  function clampBuffer() {
-    if (buffer.length > MAX_BUFFER_ENTRIES) {
-      buffer.splice(0, buffer.length - MAX_BUFFER_ENTRIES);
-    }
-  }
-
-  // Helper to safely stringify and truncate messages
-  function safeStringify(val) {
-    if (val === null) return 'null';
-    if (val === undefined) return 'undefined';
-    if (typeof val === 'string') {
-      return val.length > MAX_MESSAGE_LENGTH
-        ? val.slice(0, MAX_MESSAGE_LENGTH) + '...'
-        : val;
-    }
-    if (typeof val === 'number' || typeof val === 'boolean') {
-      return String(val);
-    }
-    if (val instanceof Error) {
-      return val.stack || val.message || String(val);
-    }
-    try {
-      var str = JSON.stringify(val, null, 2);
-      return str.length > MAX_MESSAGE_LENGTH
-        ? str.slice(0, MAX_MESSAGE_LENGTH) + '...'
-        : str;
-    } catch (e) {
-      try {
-        return String(val);
-      } catch (e2) {
-        return '[Unserializable]';
-      }
-    }
-  }
-
-  function postToParent(payload, targetOrigin) {
-    if (!window.parent || window.parent === window) return;
-    try {
-      window.parent.postMessage(payload, targetOrigin || '*');
-    } catch (e) {
-      // Silently ignore postMessage errors
-    }
-  }
-
-  function record(level, messages, meta) {
-    seq += 1;
-    var entry = {
-      type: 'miniapp-console',
-      sessionId: sessionId,
-      seq: seq,
-      level: level,
-      messages: messages,
-      ts: Date.now()
-    };
-    if (meta && typeof meta === 'object') {
-      entry.meta = meta;
-    }
-    buffer.push(entry);
-    clampBuffer();
-    postToParent(entry, '*');
-  }
-
-  function recordArgs(level, args, meta) {
-    var messages = [];
-    var len = Math.min(args.length, MAX_MESSAGES_PER_ENTRY);
-    for (var i = 0; i < len; i++) {
-      messages.push(safeStringify(args[i]));
-    }
-    if (args.length > MAX_MESSAGES_PER_ENTRY) {
-      messages.push('... and ' + (args.length - MAX_MESSAGES_PER_ENTRY) + ' more');
-    }
-    record(level, messages, meta);
-  }
-
-  // Save original console methods
-  var origLog = console.log;
-  var origWarn = console.warn;
-  var origError = console.error;
-
-  // Override console methods
-  console.log = function() {
-    recordArgs('log', arguments);
-    return origLog.apply(console, arguments);
-  };
-
-  console.warn = function() {
-    recordArgs('warn', arguments);
-    return origWarn.apply(console, arguments);
-  };
-
-  console.error = function() {
-    recordArgs('error', arguments);
-    return origError.apply(console, arguments);
-  };
-
-  function formatResourceTarget(target) {
-    try {
-      if (!target) return null;
-      var tag = (target.tagName || '').toString().toLowerCase();
-      var url = '';
-      if (tag === 'script') url = target.src || '';
-      else if (tag === 'link') url = target.href || '';
-      else if (tag === 'img') url = target.src || '';
-      else if (tag === 'audio' || tag === 'video') url = target.src || '';
-      else url = target.src || target.href || '';
-      return { tag: tag || 'unknown', url: url || '' };
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function onCaptureError(event) {
-    try {
-      // Resource load errors: event.target is the element that failed to load.
-      if (event && event.target && event.target !== window) {
-        var info = formatResourceTarget(event.target);
-        if (info) {
-          record(
-            'error',
-            ['Resource failed to load: ' + info.tag + ' ' + info.url],
-            { kind: 'resource-error', tag: info.tag, url: info.url }
-          );
-          return;
-        }
-      }
-
-      // Some browsers also deliver ErrorEvent objects here.
-      if (event && typeof event.message === 'string') {
-        var message = event.message || 'Unknown error';
-        var source = event.filename || '';
-        var line = event.lineno || 0;
-        var col = event.colno || 0;
-        var stack = event.error && event.error.stack ? event.error.stack : '';
-
-        var errorMsg = message;
-        if (source) {
-          errorMsg += ' at ' + source;
-          if (line) {
-            errorMsg += ':' + line;
-            if (col) errorMsg += ':' + col;
-          }
-        }
-        if (stack && errorMsg.indexOf(stack) === -1) {
-          errorMsg += '\n' + stack;
-        }
-
-        record('error', [errorMsg], {
-          kind: 'js-error-event',
-          filename: source,
-          lineno: line,
-          colno: col
-        });
-      }
-    } catch (e) {
-      // ignore
-    }
-  }
-
-  // Capture resource load errors (and some JS errors) in capture phase.
-  window.addEventListener('error', onCaptureError, true);
-
-  // Capture unhandled promise rejections
-  window.addEventListener('unhandledrejection', function(event) {
-    var reason = event.reason;
-    var message = 'Unhandled Promise Rejection: ';
-
-    if (reason instanceof Error) {
-      message += reason.stack || reason.message || String(reason);
-    } else {
-      message += safeStringify(reason);
-    }
-
-    record('error', [message], { kind: 'unhandledrejection' });
-  });
-
-  // Capture CSP violations when supported (JS-only)
-  try {
-    document.addEventListener('securitypolicyviolation', function(event) {
-      try {
-        var violated = event.violatedDirective || event.effectiveDirective || '';
-        var blocked = event.blockedURI || '';
-        var srcFile = event.sourceFile || '';
-        var line = event.lineNumber || 0;
-        var col = event.columnNumber || 0;
-        var sample = event.sample || '';
-        var msg = 'CSP Violation: ' + violated;
-        if (blocked) msg += ' blocked=' + blocked;
-        if (srcFile) {
-          msg += ' at ' + srcFile;
-          if (line) {
-            msg += ':' + line;
-            if (col) msg += ':' + col;
-          }
-        }
-        if (sample) msg += ' sample=' + sample;
-
-        record('error', [msg], {
-          kind: 'csp-violation',
-          violatedDirective: violated,
-          blockedURI: blocked,
-          sourceFile: srcFile,
-          lineNumber: line,
-          columnNumber: col,
-          disposition: event.disposition || ''
-        });
-      } catch (e) {}
-    });
-  } catch (e) {}
-
-  // Worker / SharedWorker error capture (best-effort)
-  function attachWorkerListeners(workerLike, scriptUrl, workerKind) {
-    if (!workerLike || !workerLike.addEventListener) return;
-    try {
-      workerLike.addEventListener('error', function(ev) {
-        try {
-          var msg = ev && ev.message ? String(ev.message) : 'Worker error';
-          var file = ev && ev.filename ? String(ev.filename) : '';
-          var line = ev && ev.lineno ? Number(ev.lineno) : 0;
-          var col = ev && ev.colno ? Number(ev.colno) : 0;
-          var stack = ev && ev.error && ev.error.stack ? String(ev.error.stack) : '';
-
-          var combined = msg;
-          if (file) {
-            combined += ' at ' + file;
-            if (line) {
-              combined += ':' + line;
-              if (col) combined += ':' + col;
-            }
-          }
-          if (stack && combined.indexOf(stack) === -1) {
-            combined += '\n' + stack;
-          }
-
-          record('error', [combined], {
-            kind: 'worker-error',
-            workerKind: workerKind,
-            scriptUrl: scriptUrl || ''
-          });
-        } catch (e) {}
-      });
-
-      workerLike.addEventListener('messageerror', function() {
-        record('error', ['Worker messageerror'], {
-          kind: 'worker-messageerror',
-          workerKind: workerKind,
-          scriptUrl: scriptUrl || ''
-        });
-      });
-    } catch (e) {}
-  }
-
-  var patchedWorkers = { worker: false, sharedworker: false };
-
-  function patchWorkerConstructor(name) {
-    try {
-      if (name === 'Worker' && patchedWorkers.worker) return;
-      if (name === 'SharedWorker' && patchedWorkers.sharedworker) return;
-
-      var Original = window[name];
-      if (typeof Original !== 'function') return;
-
-      function Patched(scriptURL, options) {
-        var instance = new Original(scriptURL, options);
-        try {
-          if (name === 'SharedWorker') {
-            attachWorkerListeners(instance, scriptURL, 'sharedworker');
-            if (instance.port) {
-              attachWorkerListeners(instance.port, scriptURL, 'sharedworker-port');
-            }
-          } else {
-            attachWorkerListeners(instance, scriptURL, 'worker');
-          }
-        } catch (e) {}
-        return instance;
-      }
-
-      Patched.prototype = Original.prototype;
-      try {
-        Object.setPrototypeOf(Patched, Original);
-      } catch (e) {}
-
-      window[name] = Patched;
-
-      if (name === 'Worker') patchedWorkers.worker = true;
-      if (name === 'SharedWorker') patchedWorkers.sharedworker = true;
-    } catch (e) {}
-  }
-
-  patchWorkerConstructor('Worker');
-  patchWorkerConstructor('SharedWorker');
-
-  // Handle screenshot requests from parent
-  var html2canvasPromise = null;
-
-  function ensureHtml2Canvas() {
-    if (typeof html2canvas === 'function') {
-      return Promise.resolve(html2canvas);
-    }
-    if (html2canvasPromise) return html2canvasPromise;
-
-    html2canvasPromise = new Promise(function(resolve, reject) {
-      try {
-        var script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
-        script.async = true;
-        script.onload = function() {
-          if (typeof html2canvas === 'function') {
-            resolve(html2canvas);
-          } else {
-            reject(new Error('html2canvas loaded but not available'));
-          }
-        };
-        script.onerror = function() {
-          reject(new Error('Failed to load html2canvas'));
-        };
-        (document.head || document.documentElement || document.body).appendChild(script);
-      } catch (e) {
-        reject(e);
-      }
-    });
-
-    return html2canvasPromise;
-  }
-
-  window.addEventListener('message', function(event) {
-    // Only respond to parent window
-    if (event.source !== window.parent) return;
-
-    if (event.data && event.data.type === 'miniapp-parent-request-backlog') {
-      try {
-        postToParent({
-          type: 'miniapp-console-backlog',
-          sessionId: sessionId,
-          lastSeq: seq,
-          entries: buffer.slice(0),
-          snapshot: computeSnapshot(),
-          ts: Date.now()
-        }, event.origin || '*');
-      } catch (e) {}
-      return;
-    }
-
-    if (!event.data || event.data.type !== 'request-miniapp-screenshot') return;
-
-    // Check if html2canvas is available
-    // Capture screenshot
-    ensureHtml2Canvas()
-      .then(function() {
-        return html2canvas(document.body, {
-          useCORS: true,
-          allowTaint: true,
-          scale: window.devicePixelRatio || 1,
-          logging: false,
-          backgroundColor: null
-        });
-      })
-      .then(function(canvas) {
-        var dataUrl = canvas.toDataURL('image/png');
-        try {
-          event.source.postMessage({
-            type: 'miniapp-screenshot',
-            imageDataUrl: dataUrl,
-            ts: Date.now()
-          }, event.origin || '*');
-        } catch (e) {
-          try {
-            event.source.postMessage({
-              type: 'miniapp-screenshot-error',
-              error: 'Failed to send screenshot: ' + String(e)
-            }, event.origin || '*');
-          } catch (e2) {}
-        }
-      })
-      .catch(function(err) {
-        try {
-          event.source.postMessage({
-            type: 'miniapp-screenshot-error',
-            error: String(err)
-          }, event.origin || '*');
-        } catch (e) {}
-      });
-  });
-
-  // Signal that the preview is ready
-  function signalReady() {
-    try {
-      readyAt = Math.round(performance.now());
-    } catch (e) {}
-    if (!window.parent || window.parent === window) return;
-    try {
-      window.parent.postMessage({
-        type: 'miniapp-preview-ready',
-        sessionId: sessionId,
-        ts: Date.now()
-      }, '*');
-    } catch (e) {}
-  }
-
-  // Signal ready on DOMContentLoaded or immediately if already loaded
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', signalReady);
-  } else {
-    // DOM already loaded, signal ready after a small delay to ensure scripts have run
-    setTimeout(signalReady, 100);
-  }
-})();
-</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script defer="" src="navigation.js"></script>
+  <script defer src="navigation.js"></script>
   <script type="module" src="main.js"></script>
-
-</body></html>
+</body>
+</html>
