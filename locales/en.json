@@ -1,0 +1,114 @@
+{
+  "app": {
+    "title": "Invention Engine Studio"
+  },
+  "brand": {
+    "link": "One Gay Unicorn — studio",
+    "tagline": "MAKE THE UNTHINKABLE VISIBLE"
+  },
+  "studio": {
+    "live": "STUDIO LIVE",
+    "eyebrow": "IDEAS, MEET THEIR FIRST FORM",
+    "workbench": "Invention image studio",
+    "title": "Invention engine",
+    "subtitle": "Describe what doesn’t exist yet. Give it a visual starting point.",
+    "footer": "A starting point for your imagination — not a technical specification.",
+    "credits": "AI image generation uses platform credits."
+  },
+  "theme": {
+    "aria": "Change color theme"
+  },
+  "stage": {
+    "label": "VISUALIZER / LIVE",
+    "ready": "READY FOR A NEW IDEA",
+    "emptyTitle": "Your next idea, pictured.",
+    "emptyBody": "A concept render will appear here",
+    "imageAlt": "Generated invention concept",
+    "fullscreen": "Toggle fullscreen",
+    "download": "Download image",
+    "share": "Share image",
+    "generated": "CONCEPT RENDER READY",
+    "complete": "RENDER COMPLETE",
+    "idle": "AWAITING PROMPT",
+    "generating": "CREATING YOUR IMAGE…",
+    "noImage": "Generate an image before exporting it.",
+    "downloadError": "Couldn’t download this image. Try sharing or opening it from the gallery.",
+    "linkCopied": "Image link copied.",
+    "shareUnavailable": "Sharing isn’t available here. Try downloading the image.",
+    "shareError": "Couldn’t share this image right now.",
+    "fullscreenError": "Fullscreen isn’t available on this device."
+  },
+  "mode": {
+    "orbit": "ORBIT",
+    "field": "FIELD",
+    "blueprint": "BLUEPRINT",
+    "focus": "FOCUS"
+  },
+  "style": {
+    "label": "LOOK",
+    "photo": "Photoreal",
+    "concept": "Concept art",
+    "blueprint": "Blueprint",
+    "patent": "Patent drawing",
+    "cyberpunk": "Cyberpunk",
+    "medical": "Medical device",
+    "quantum": "Quantum visual"
+  },
+  "prompt": {
+    "label": "Describe your invention",
+    "placeholder": "A wearable translator that turns sign language into soft light…",
+    "hint": "Specific details help shape the concept.",
+    "generate": "GENERATE IMAGE",
+    "generating": "CREATING IMAGE…",
+    "empty": "Add a short description of your invention first.",
+    "success": "Your image is ready and saved to your gallery."
+  },
+  "gallery": {
+    "eyebrow": "YOUR IDEA ARCHIVE",
+    "title": "Saved renders",
+    "subtitle": "Your generated concepts, ready to revisit.",
+    "emptyTitle": "Nothing in the archive yet",
+    "emptyBody": "Generate an image and it will be saved here for next time.",
+    "start": "BACK TO STUDIO",
+    "use": "OPEN IN STUDIO",
+    "delete": "REMOVE",
+    "saveError": "Image created, but it couldn’t be saved to your gallery.",
+    "loadError": "Couldn’t load your saved gallery right now."
+  },
+  "connect": {
+    "eyebrow": "OPTIONAL ACCOUNT LINK",
+    "title": "GitHub connect",
+    "subtitle": "Check a personal access token and show the linked GitHub account.",
+    "cardTitle": "Connect with a token",
+    "body": "Paste a GitHub personal access token. We check it directly with GitHub and keep it only in this open session.",
+    "tokenLabel": "PERSONAL ACCESS TOKEN",
+    "tokenPlaceholder": "github_pat_…",
+    "verify": "VERIFY TOKEN",
+    "security": "Never paste a token with permissions you don’t need. The token is not saved by this app.",
+    "disconnect": "CLEAR SESSION CONNECTION",
+    "tokenRequired": "Paste a GitHub token to verify it.",
+    "checking": "CHECKING…",
+    "connected": "Connected to GitHub as {name}.",
+    "invalidToken": "GitHub didn’t accept that token. Check it and try again.",
+    "failed": "Couldn’t reach GitHub. Please try again in a moment."
+  },
+  "nav": {
+    "aria": "Main navigation",
+    "studio": "STUDIO",
+    "gallery": "GALLERY",
+    "connect": "CONNECT"
+  },
+  "analysis": {
+    "aria": "Prompt analysis",
+    "idLabel": "INVENTION ID",
+    "wordsLabel": "PROMPT WORDS",
+    "domainsLabel": "DETECTED DOMAINS",
+    "general": "GENERAL"
+  },
+  "error": {
+    "aiUnavailable": "Image generation isn’t available right now. Please try again later.",
+    "credits": "Not enough credits for this image. Please check your balance.",
+    "signIn": "Please sign in to generate an image.",
+    "generation": "We couldn’t create that image. Try a different description."
+  }
+}

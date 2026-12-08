@@ -1,0 +1,13 @@
+{
+  "name": "Invention Engine Studio",
+  "short_name": "Invention Engine",
+  "description": "An invention concept studio with an offline idea assistant.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07110f",
+  "theme_color": "#07110f",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
