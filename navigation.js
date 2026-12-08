@@ -16,7 +16,8 @@
     tabs.forEach(tab => {
       const active = tab.dataset.view === name;
       tab.classList.toggle('selected', active);
-      tab.setAttribute('aria-current', active ? 'page' : 'false');
+      if (active) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
     });
   }
 
