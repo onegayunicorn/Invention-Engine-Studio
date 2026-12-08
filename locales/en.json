@@ -140,6 +140,7 @@
     "searchLabel": "Search available cloud models",
     "searchPlaceholder": "Search models…",
     "loading": "Loading available models…",
+    "standaloneOption": "Cloud models need the Miniapps app",
     "errorOption": "Models could not be loaded",
     "noModels": "No text models available",
     "noMatches": "No models match this search",

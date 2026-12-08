@@ -1,6 +1,22 @@
 export function setupCloudAssistant({ t, input, modelSelect, modelSearch, refreshButton, runButton, output, status }) {
   let models = [];
   let busy = false;
+  // On the standalone GitHub Pages site the Miniapps SDK script may load but
+  // cloud calls cannot succeed (no Miniapps runtime/auth). Detect that up
+  // front so we show the honest notice immediately instead of attempting a
+  // call that fails after ~1s with a generic error.
+  const standaloneSite = typeof location !== 'undefined' && location.hostname.endsWith('github.io');
+
+  function showStandalone() {
+    models = [];
+    modelSelect.replaceChildren(new Option(t('cloud.standaloneOption'), ''));
+    modelSelect.disabled = true;
+    modelSearch.disabled = true;
+    runButton.disabled = true;
+    refreshButton.disabled = true;
+    output.hidden = true;
+    setStatus('cloud.runtimeRequired');
+  }
 
   function setStatus(key) {
     status.textContent = t(key);
@@ -25,6 +41,7 @@ export function setupCloudAssistant({ t, input, modelSelect, modelSearch, refres
   }
 
   async function loadModels() {
+    if (standaloneSite) { showStandalone(); return; }
     if (busy) return;
     busy = true;
     refreshButton.disabled = true;
@@ -121,6 +138,7 @@ export function setupCloudAssistant({ t, input, modelSelect, modelSearch, refres
     }
   }
 
+  if (standaloneSite) showStandalone();
   refreshButton.addEventListener('click', loadModels);
   runButton.addEventListener('click', brainstorm);
   modelSearch.addEventListener('input', () => {

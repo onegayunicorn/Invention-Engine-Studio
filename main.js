@@ -272,8 +272,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!prompt) { setNotice(t('prompt.empty'), true); promptInput.focus(); }
       return;
     }
-    if (!window.miniappsAI?.callStructured) {
-      setNotice(t(window.miniappsAI ? 'error.aiUnavailable' : 'error.aiUnavailableStandalone'), true);
+    const standaloneSite = location.hostname.endsWith('github.io');
+    if (standaloneSite || !window.miniappsAI?.callStructured) {
+      setNotice(t(standaloneSite ? 'error.aiUnavailableStandalone' : 'error.aiUnavailable'), true);
       return;
     }
     state.busy = true;
