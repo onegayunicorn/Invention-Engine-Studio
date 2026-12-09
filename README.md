@@ -65,7 +65,8 @@ The app uses the token only in the current open session and does not save it to 
 
 - `index.html` — studio layout and controls.
 - `styles.css` — responsive visual design.
-- `main.js` — image generation, visualizer, gallery, and app interactions.
+- `main.js` — image generation, gallery, and app interactions.
+- `visualizer.js` — animated stage, visualization modes, rotation, zoom, theme, and fullscreen controls.
 - `navigation.js` — independent bottom-tab and studio navigation.
 - `offline-assistant.js` — local model download and brainstorming workflow.
 - `cloud-assistant.js` — runtime discovery and selected-model cloud brainstorming.

@@ -1,6 +1,6 @@
 const MODEL_OPTIONS = {
-  'onnx-community/SmolLM2-135M-Instruct': 'SmolLM2 · 135M (small download)',
-  'onnx-community/SmolLM2-360M-Instruct': 'SmolLM2 · 360M (richer ideas)'
+  'onnx-community/SmolLM2-135M-Instruct-ONNX': 'SmolLM2 · 135M (smaller download)',
+  'onnx-community/SmolLM2-360M-Instruct-ONNX': 'SmolLM2 · 360M (richer ideas)'
 };
 
 export function setupOfflineAssistant({ t, input, modelSelect, downloadButton, runButton, useButton, output, status }) {
@@ -22,6 +22,7 @@ export function setupOfflineAssistant({ t, input, modelSelect, downloadButton, r
       env.allowRemoteModels = true;
       setStatus('offline.downloading');
       const instance = await pipeline('text-generation', modelId, {
+        dtype: 'q4',
         progress_callback: progress => {
           if (progress?.status === 'progress' && Number.isFinite(progress.progress)) {
             setStatus('offline.downloadProgress', { percent: Math.round(progress.progress) });
@@ -48,7 +49,14 @@ export function setupOfflineAssistant({ t, input, modelSelect, downloadButton, r
     try {
       await action();
     } catch (error) {
-      setStatus(navigator.onLine ? 'offline.modelError' : 'offline.networkNeeded');
+      const details = String(error?.message || error || '').toLowerCase();
+      if (/401|403|unauthori[sz]ed|forbidden|gated|access denied/.test(details)) {
+        setStatus('offline.accessError');
+      } else if (!navigator.onLine) {
+        setStatus('offline.networkNeeded');
+      } else {
+        setStatus('offline.modelError');
+      }
     } finally {
       busy = false;
       downloadButton.disabled = false;

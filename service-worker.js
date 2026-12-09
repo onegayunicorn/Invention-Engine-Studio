@@ -1,5 +1,5 @@
-const CACHE_NAME = 'invention-engine-shell-v3';
-const APP_SHELL = ['./', './index.html', './styles.css', './main.js', './navigation.js', './offline-assistant.js', './cloud-assistant.js', './github-publisher.js', './locales/en.json', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'invention-engine-shell-v4';
+const APP_SHELL = ['./', './index.html', './styles.css', './main.js', './visualizer.js', './navigation.js', './offline-assistant.js', './cloud-assistant.js', './github-publisher.js', './locales/en.json', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

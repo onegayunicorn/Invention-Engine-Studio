@@ -89,6 +89,7 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.02; letter-spa
 .prompt-form { padding: 13px; border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--line)); border-radius: 15px; background: var(--bg); }
 .prompt-form textarea { display: block; width: 100%; min-height: 56px; resize: vertical; border: 0; outline: 0; background: transparent; color: var(--text); font-size: 15px; line-height: 1.55; }
 .prompt-form textarea::placeholder, .token-row input::placeholder { color: color-mix(in srgb, var(--muted) 72%, transparent); }
+.image-cost-note { margin: 4px 0 12px; color: var(--accent); font-size: 11px; line-height: 1.5; }
 .prompt-bottom { display: flex; align-items: center; gap: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
 .prompt-hint, .prompt-count { color: var(--muted); font-size: 11px; }
 .prompt-count { margin-left: auto; font-family: var(--font-mono); font-size: 10px; }
@@ -108,7 +109,11 @@ h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); line-height: 1.02; letter-spa
 .offline-controls select { min-height: 42px; flex: 1 1 210px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); }
 .cloud-controls input[type="search"] { min-width: 170px; min-height: 42px; flex: 1 1 210px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); font-size: 12px; }
 .cloud-controls input[type="search"]::placeholder { color: var(--muted); }
+.cloud-controls .cloud-free-filter { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; flex: 1 1 100%; color: var(--text); font-family: var(--font-body); font-size: 12px; letter-spacing: 0; cursor: pointer; }
+.cloud-free-filter input { width: 18px; height: 18px; margin: 0; accent-color: var(--primary); }
+.cloud-free-filter input:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .cloud-controls input[type="search"]:focus-visible, .cloud-controls select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.cloud-cost-note { margin: 7px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .offline-controls .secondary-button { min-height: 42px; }
 .offline-output { margin: 12px 0 5px; padding: 12px; border-left: 2px solid var(--primary); border-radius: 0 10px 10px 0; background: var(--surface-raised); color: var(--text); font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
 .offline-status { margin: 10px 0 0; }
