@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Invention Engine Studio",
+  "short_name": "IE Studio",
+  "description": "A creative workspace for invention concepts, vector emblems, and live visual exploration.",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070812",
+  "theme_color": "#070812",
+  "categories": ["design", "productivity", "graphics"],
+  "icons": [
+    { "src": "./app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

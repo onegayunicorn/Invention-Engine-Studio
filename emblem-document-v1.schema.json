@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miniapps.ai/schemas/emblem-document-v1.schema.json",
+  "title": "Emblem Forge Document v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "documentId", "name", "canvas", "layers", "createdAt", "updatedAt", "revision"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "documentId": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "aspectRatio", "background", "showGrid", "showSafeZone", "gridSize"],
+      "properties": {
+        "width": { "enum": [1080, 1920] },
+        "height": { "const": 1080 },
+        "aspectRatio": { "enum": ["16:9", "1:1"] },
+        "background": { "$ref": "#/$defs/color" },
+        "showGrid": { "type": "boolean" },
+        "showSafeZone": { "type": "boolean" },
+        "gridSize": { "type": "integer", "minimum": 8, "maximum": 200 }
+      }
+    },
+    "layers": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/layer" } },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "revision": { "type": "integer", "minimum": 1 }
+  },
+  "$defs": {
+    "color": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "shape", "kind", "transform", "style", "opacity", "visible", "locked", "blendMode"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "shape": { "enum": ["diamond", "circle", "ring", "triangle", "hexagon", "octagon", "rounded-rect", "crescent", "star", "chevron", "shield", "tech-frame", "crosshair", "lightning", "atom", "wing", "circuit", "slash", "text"] },
+        "kind": { "enum": ["shape", "text"] },
+        "text": { "type": "string", "maxLength": 32 },
+        "fontFamily": { "enum": ["Inter", "Space Grotesk", "monospace"] },
+        "transform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "scaleX", "scaleY", "rotation", "skewX", "skewY"],
+          "properties": {
+            "x": { "type": "number", "minimum": -960, "maximum": 960 },
+            "y": { "type": "number", "minimum": -540, "maximum": 540 },
+            "scaleX": { "type": "number", "minimum": 0.01, "maximum": 4 },
+            "scaleY": { "type": "number", "minimum": 0.01, "maximum": 4 },
+            "rotation": { "type": "number", "minimum": 0, "maximum": 360 },
+            "skewX": { "type": "number", "minimum": -45, "maximum": 45 },
+            "skewY": { "type": "number", "minimum": -45, "maximum": 45 }
+          }
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["fill", "stroke", "strokeWidth", "fillMode", "material", "glow"],
+          "properties": {
+            "fill": { "$ref": "#/$defs/color" },
+            "stroke": { "$ref": "#/$defs/color" },
+            "strokeWidth": { "type": "number", "minimum": 0, "maximum": 12 },
+            "fillMode": { "enum": ["solid", "linear", "radial"] },
+            "gradientEnd": { "$ref": "#/$defs/color" },
+            "gradientAngle": { "type": "number", "minimum": 0, "maximum": 360 },
+            "material": { "enum": ["clean-vector", "hologram", "brushed-metal", "carbon-weave", "neon-lattice", "scanline"] },
+            "glow": { "type": "number", "minimum": 0, "maximum": 24 }
+          }
+        },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "visible": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "blendMode": { "enum": ["normal", "additive", "multiply", "cutout"] }
+      }
+    }
+  }
+}
